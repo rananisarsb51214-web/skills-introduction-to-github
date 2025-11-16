@@ -36,6 +36,16 @@ In this course, you will:
 3. Open a pull request
 4. Merge your pull request
 
+## 📚 Additional Learning Resources
+
+To help you master GitHub and version control, we've created comprehensive guides:
+
+- **[GitHub Features Guide](GITHUB_FEATURES.md)** - Learn about repositories, branches, pull requests, issues, GitHub Actions, and more
+- **[Best Practices Guide](BEST_PRACTICES.md)** - Discover best practices for commits, branching, code review, security, and collaboration
+- **[Examples and Exercises](EXAMPLES.md)** - Practice with real-world examples and hands-on exercises
+
+These guides complement the step-by-step course and provide deeper insights into GitHub's features and workflows.
+
 ### How to start this course
 
 <!-- For start course, run in JavaScript:
