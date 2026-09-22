@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenAI Mastery — Zero to Production Bootcamp</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        dark: {
+                            900: '#0B0F19',
+                            800: '#111827',
+                            700: '#1F2937',
+                            600: '#374151'
+                        },
+                        accent: {
+                            purple: '#8B5CF6',
+                            cyan: '#06B6D4',
+                            amber: '#F59E0B',
+                            pink: '#EC4899'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- PrismJS for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(60deg, #10b981, #06b6d4, #8b5cf6);
+            padding: 1px;
+            border-radius: 1rem;
+        }
+        .gradient-border-inner {
+            background: #111827;
+            border-radius: calc(1rem - 1px);
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 50px -10px rgba(16, 185, 129, 0.15);
+        }
+
+        /* Subtle pulse for active pipeline nodes */
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.03); opacity: 0.9; }
+        }
+        .animate-subtle {
+            animation: pulse-subtle 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-dark-900 text-slate-100 font-sans min-h-screen selection:bg-brand-500 selection:text-white antialiased">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-dark-900/80 border-b border-dark-700/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-accent-cyan flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i data-lucide="cpu" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-accent-cyan to-accent-purple">
+                        GenAI Bootcamp
+                    </span>
+                    <span class="text-xs font-mono text-slate-400 block -mt-1">Zero to Production ⚡</span>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#roadmap" class="hover:text-brand-500 transition-colors">Curriculum Roadmap</a>
+                <a href="#lesson-1" class="hover:text-brand-500 transition-colors">Lesson 1: Foundations</a>
+                <a href="#practical-lab" class="hover:text-brand-500 transition-colors">Agent Simulation Lab</a>
+                <a href="#production-formula" class="hover:text-brand-500 transition-colors">Architecture Formula</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-500/10 text-brand-500 border border-brand-500/20">
+                    <span class="w-2 h-2 rounded-full bg-brand-500 animate-ping"></span>
+                    Hinglish + Practical
+                </span>
+                <a href="#practical-lab" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-600 to-accent-cyan text-white rounded-lg text-sm font-semibold hover:opacity-90 shadow-lg shadow-brand-500/20 transition-all active:scale-95">
+                    <i data-lucide="play" class="w-4 h-4"></i> Run Agent Lab
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-20 overflow-hidden border-b border-dark-700/50">
+        <!-- Background Gradients -->
+        <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-brand-500/20 via-accent-cyan/15 to-accent-purple/20 blur-[120px] pointer-events-none rounded-full"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-dark-800 border border-dark-700 text-xs font-mono text-brand-500 mb-6 shadow-sm">
+                    <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+                    Theory Kam • Practical Zyada • Production Ready
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight sm:leading-none text-white">
+                    Master <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-500 via-accent-cyan to-accent-purple">Generative AI</span> from Ground Zero to Production
+                </h1>
+                <p class="mt-6 text-lg text-slate-300 leading-relaxed">
+                    AI models ko toy chatbots se le kar autonomous multi-agent production systems tak build karna seekhein. Real architecture, APIs, vectors, memory aur industry-standard evaluation ke sath.
+                </p>
+
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 max-w-2xl mx-auto text-left">
+                    <div class="p-4 rounded-xl bg-dark-800/80 border border-dark-700 backdrop-blur">
+                        <div class="text-2xl font-bold text-brand-500">5 Levels</div>
+                        <div class="text-xs text-slate-400 font-mono mt-0.5">Foundations → Agents</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-dark-800/80 border border-dark-700 backdrop-blur">
+                        <div class="text-2xl font-bold text-accent-cyan">Full Stack</div>
+                        <div class="text-xs text-slate-400 font-mono mt-0.5">Node, Python, Cloud</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-dark-800/80 border border-dark-700 backdrop-blur">
+                        <div class="text-2xl font-bold text-accent-purple">Real RAG</div>
+                        <div class="text-xs text-slate-400 font-mono mt-0.5">Vector DBs & Tools</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-dark-800/80 border border-dark-700 backdrop-blur">
+                        <div class="text-2xl font-bold text-accent-amber">Production</div>
+                        <div class="text-xs text-slate-400 font-mono mt-0.5">Guardrails & Cost ops</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section (Levels 1 to 5) -->
+    <section id="roadmap" class="py-20 bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
+                <div>
+                    <span class="text-brand-500 font-mono text-sm uppercase tracking-wider font-semibold">Structured Curriculum</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Generative AI Learning Roadmap</h2>
+                </div>
+                <p class="text-slate-400 text-sm max-w-md mt-2 md:mt-0">
+                    Step-by-step master plan designed specifically to upgrade frontend and backend developers into Production AI Engineers.
+                </p>
+            </div>
+
+            <!-- Level Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Level 1 -->
+                <div class="p-6 rounded-2xl bg-dark-800/90 border border-dark-700 hover:border-brand-500/50 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-brand-500/10 text-brand-500 border border-brand-500/20">
+                            LEVEL 01
+                        </span>
+                        <i data-lucide="sparkles" class="w-5 h-5 text-brand-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-brand-500 transition-colors">AI Fundamentals</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Core concepts, terminology aur mental models.</p>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> AI vs ML vs Deep Learning vs GenAI</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> LLM kya hota hai & Core working</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> Tokens, Context Window, Embeddings</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> Training vs Inference phases</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> Prompt Engineering tactics</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-brand-500 shrink-0 mt-0.5"></i> Hallucinations & Model Limitations</li>
+                    </ul>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="p-6 rounded-2xl bg-dark-800/90 border border-dark-700 hover:border-accent-cyan/50 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/20">
+                            LEVEL 02
+                        </span>
+                        <i data-lucide="layers" class="w-5 h-5 text-accent-cyan"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-accent-cyan transition-colors">Generative Capabilities</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Core building blocks for multi-modal generation.</p>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-cyan shrink-0 mt-0.5"></i> Text, Code & Image Generation</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-cyan shrink-0 mt-0.5"></i> <strong>Structured JSON Output</strong> (Zod & Schema)</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-cyan shrink-0 mt-0.5"></i> <strong>Function / Tool Calling</strong></li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-cyan shrink-0 mt-0.5"></i> RAG: Apne documents se QA karwana</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-cyan shrink-0 mt-0.5"></i> AI Memory (Short-term & Long-term)</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-cyan shrink-0 mt-0.5"></i> Multimodal AI (Vision & Audio)</li>
+                    </ul>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="p-6 rounded-2xl bg-dark-800/90 border border-dark-700 hover:border-accent-purple/50 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-accent-purple/10 text-accent-purple border border-accent-purple/20">
+                            LEVEL 03
+                        </span>
+                        <i data-lucide="code" class="w-5 h-5 text-accent-purple"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-accent-purple transition-colors">Developer Stack</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Integrating AI into your existing tech stack.</p>
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        <span class="px-2 py-0.5 bg-dark-700 text-[11px] rounded font-mono text-slate-300">Node.js</span>
+                        <span class="px-2 py-0.5 bg-dark-700 text-[11px] rounded font-mono text-slate-300">Python</span>
+                        <span class="px-2 py-0.5 bg-dark-700 text-[11px] rounded font-mono text-slate-300">Gemini</span>
+                        <span class="px-2 py-0.5 bg-dark-700 text-[11px] rounded font-mono text-slate-300">Claude</span>
+                        <span class="px-2 py-0.5 bg-dark-700 text-[11px] rounded font-mono text-slate-300">OpenAI</span>
+                    </div>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-purple shrink-0 mt-0.5"></i> Firebase Auth, Firestore & Cloud Functions</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-purple shrink-0 mt-0.5"></i> Google Cloud Serverless AI Setup</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-purple shrink-0 mt-0.5"></i> Realtime Streaming SSE Responses</li>
+                        <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-accent-purple shrink-0 mt-0.5"></i> Request Tracing, Logging & Analytics</li>
+                    </ul>
+                </div>
+
+                <!-- Level 4 -->
+                <div class="p-6 rounded-2xl bg-dark-800/90 border border-dark-700 hover:border-accent-amber/50 transition-all duration-300 group hover:-translate-y-1 shadow-lg">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-accent-amber/10 text-accent-amber border border-accent-amber/20">
+                            LEVEL 04
+                        </span>
+                        <i data-lucide="bot" class="w-5 h-5 text-accent-amber"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-accent-amber transition-colors">AI Agents & Runtime</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Autonomous agentic loops & reasoning pipelines.</p>
+                    
+                    <!-- Interactive mini pipeline flow -->
+                    <div class="p-3 bg-dark-900/90 rounded-xl border border-dark-700 font-mono text-xs space-y-1.5 my-3 text-slate-300">
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400"></span> User Request</div>
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-400"></span> Intent Detection</div>
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-400"></span> Planner (Task Decomposition)</div>
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-yellow-400"></span> Tool Selection & Calling</div>
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-orange-400"></span> Execution Loop</div>
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-emerald-400"></span> Validator & Self-Correction</div>
+                    </div>
+                    <p class="text-xs text-slate-400">Yahan se hum custom AI Agent runtime build karna shuru karenge.</p>
+                </div>
+
+                <!-- Level 5 -->
+                <div class="p-6 rounded-2xl bg-dark-800/90 border border-dark-700 hover:border-pink-500/50 transition-all duration-300 group hover:-translate-y-1 shadow-lg md:col-span-2 lg:col-span-2">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-pink-500/10 text-pink-500 border border-pink-500/20">
+                            LEVEL 05 — THE PINNACLE
+                        </span>
+                        <i data-lucide="shield-check" class="w-5 h-5 text-pink-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white group-hover:text-pink-500 transition-colors">Production AI Engineering</h3>
+                    <p class="text-xs text-slate-400 mt-1 mb-4">Enterprise readiness: Scale, Reliability, Safety & Cost Control.</p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm text-slate-300">
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="database" class="w-4 h-4 text-brand-500"></i> Vector Databases</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="network" class="w-4 h-4 text-accent-cyan"></i> Multi-Agent Orchestration</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="check-check" class="w-4 h-4 text-accent-purple"></i> Automated LLM Evals</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="shield-alert" class="w-4 h-4 text-pink-500"></i> Guardrails & Safety</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="gauge" class="w-4 h-4 text-accent-amber"></i> Rate Limiting & Throttling</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-400"></i> Token Cost Optimization</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="activity" class="w-4 h-4 text-blue-400"></i> Tracing & Observability</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="lock" class="w-4 h-4 text-red-400"></i> Prompt Injection Defense</div>
+                        <div class="flex items-center gap-2 p-2 bg-dark-900 rounded-lg border border-dark-700/50"><i data-lucide="rotate-ccw" class="w-4 h-4 text-teal-400"></i> Safe Rollbacks & CI/CD</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Lesson 1 Interactive Deep Dive -->
+    <section id="lesson-1" class="py-20 bg-dark-800/40 border-y border-dark-700/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-mono font-bold tracking-widest text-brand-500 uppercase bg-brand-500/10 px-3 py-1 rounded-full border border-brand-500/20">Lesson 1 Breakdown</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Generative AI Kya Hai? (The Real Mental Model)</h2>
+                <p class="text-slate-300 mt-3 text-base sm:text-lg">
+                    <strong>Simple Definition:</strong> Generative AI woh AI hai jo data ke learned statistical patterns ki bunyad par bilkul <strong>naya content</strong> (code, text, images, audio) synthesize karta hai.
+                </p>
+            </div>
+
+            <!-- Paradigm Comparison: 3 Eras of Computing -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <!-- 1. Traditional -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-700 relative overflow-hidden">
+                    <div class="text-xs font-mono font-semibold text-slate-400 mb-2">ERA 1.0</div>
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="cpu" class="w-5 h-5 text-blue-400"></i> Traditional Software
+                    </h3>
+                    <div class="p-3 bg-dark-900 rounded-lg font-mono text-xs text-slate-300 space-y-2 mb-4 border border-dark-700/60">
+                        <div class="text-blue-400">Input (Data)</div>
+                        <div class="text-slate-500">↓ passed to</div>
+                        <div class="text-amber-400 font-semibold">Fixed Logic (Hardcoded Rules / IF-ELSE)</div>
+                        <div class="text-slate-500">↓ produces</div>
+                        <div class="text-emerald-400 font-semibold">Deterministic Output</div>
+                    </div>
+                    <p class="text-xs text-slate-400">Rules pehle se likhi hoti hain. Nayi cheez generate nahi ho sakti.</p>
+                </div>
+
+                <!-- 2. Machine Learning -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-700 relative overflow-hidden">
+                    <div class="text-xs font-mono font-semibold text-slate-400 mb-2">ERA 2.0</div>
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="trending-up" class="w-5 h-5 text-accent-cyan"></i> Classical Machine Learning
+                    </h3>
+                    <div class="p-3 bg-dark-900 rounded-lg font-mono text-xs text-slate-300 space-y-2 mb-4 border border-dark-700/60">
+                        <div class="text-blue-400">Data + Historical Labels</div>
+                        <div class="text-slate-500">↓ trained into</div>
+                        <div class="text-accent-cyan font-semibold">Learned Statistical Model</div>
+                        <div class="text-slate-500">↓ produces</div>
+                        <div class="text-emerald-400 font-semibold">Prediction / Classification</div>
+                    </div>
+                    <p class="text-xs text-slate-400">Example: Spam classification ya house price predict karna.</p>
+                </div>
+
+                <!-- 3. Generative AI -->
+                <div class="p-6 rounded-2xl bg-dark-800 border-2 border-brand-500/60 relative overflow-hidden shadow-xl shadow-brand-500/5">
+                    <div class="absolute top-2 right-2 px-2 py-0.5 bg-brand-500/20 text-brand-500 text-[10px] font-mono rounded font-bold">CURRENT ERA</div>
+                    <div class="text-xs font-mono font-semibold text-brand-400 mb-2">ERA 3.0</div>
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i data-lucide="wand-2" class="w-5 h-5 text-brand-500"></i> Generative AI (LLMs)
+                    </h3>
+                    <div class="p-3 bg-dark-900 rounded-lg font-mono text-xs text-slate-300 space-y-2 mb-4 border border-brand-500/30">
+                        <div class="text-brand-400 font-semibold">Prompt + Context + System Role</div>
+                        <div class="text-slate-500">↓ processed by</div>
+                        <div class="text-purple-400 font-semibold">Foundation Model (Transformer)</div>
+                        <div class="text-slate-500">↓ produces</div>
+                        <div class="text-emerald-400 font-semibold">Brand New Synthesized Content</div>
+                    </div>
+                    <p class="text-xs text-slate-300">New code, explanations, system architectures synthesize karta hai.</p>
+                </div>
+            </div>
+
+            <!-- The Biggest Myth vs Production Truth -->
+            <div class="gradient-border glow-effect mb-16">
+                <div class="gradient-border-inner p-6 sm:p-8">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Sabse Bada Misconception: "LLM ek Knowledge Database Hai"</h3>
+                            <p class="text-slate-300 mt-2 leading-relaxed text-sm sm:text-base">
+                                LLM ko database samajhna sabse badi ghalti hai. LLM fundamentally <strong>patterns learn karta hai</strong> aur inference time par probabilistically next tokens generate karta hai. Is wajah se LLMs hallucinate kar sakte hain aur standalone production app nahi ban sakte.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Production AI Architecture Equation Formula -->
+                    <div id="production-formula" class="mt-8 pt-6 border-t border-dark-700">
+                        <div class="text-xs font-mono uppercase text-brand-500 font-bold mb-3 tracking-wider">The Real Production AI Equation:</div>
+                        <div class="p-4 rounded-xl bg-dark-900 border border-dark-700 flex flex-wrap items-center justify-center gap-2 font-mono text-sm sm:text-base font-semibold text-center">
+                            <span class="text-purple-400 bg-purple-950/60 px-3 py-1.5 rounded-lg border border-purple-800">LLM Engine</span>
+                            <span class="text-slate-500 font-bold">+</span>
+                            <span class="text-blue-400 bg-blue-950/60 px-3 py-1.5 rounded-lg border border-blue-800">System Prompt</span>
+                            <span class="text-slate-500 font-bold">+</span>
+                            <span class="text-cyan-400 bg-cyan-950/60 px-3 py-1.5 rounded-lg border border-cyan-800">Tools / APIs</span>
+                            <span class="text-slate-500 font-bold">+</span>
+                            <span class="text-emerald-400 bg-emerald-950/60 px-3 py-1.5 rounded-lg border border-emerald-800">RAG (Docs)</span>
+                            <span class="text-slate-500 font-bold">+</span>
+                            <span class="text-amber-400 bg-amber-950/60 px-3 py-1.5 rounded-lg border border-amber-800">Memory</span>
+                            <span class="text-slate-500 font-bold">+</span>
+                            <span class="text-pink-400 bg-pink-950/60 px-3 py-1.5 rounded-lg border border-pink-800">Validators</span>
+                            <span class="text-slate-500 font-bold">=</span>
+                            <span class="text-white bg-brand-600 px-4 py-1.5 rounded-lg shadow-lg shadow-brand-500/20">Production AI System 🚀</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evolutionary Ladder: Chatbot to AI System -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-white mb-2">Evolutionary Ladder: Toy vs Production</h3>
+                <p class="text-slate-400 text-sm mb-8">Understanding the difference in capability and engineering depth.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="p-5 rounded-xl bg-dark-800 border border-dark-700">
+                        <div class="w-8 h-8 rounded-lg bg-slate-700 flex items-center justify-center font-bold font-mono text-sm mb-3">1</div>
+                        <h4 class="font-bold text-white text-base">Chatbot</h4>
+                        <p class="text-xs text-slate-400 mt-1">Single prompt input → Single raw text output. Zero memory, zero tools.</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-dark-800 border border-dark-700">
+                        <div class="w-8 h-8 rounded-lg bg-blue-600/30 text-blue-400 flex items-center justify-center font-bold font-mono text-sm mb-3">2</div>
+                        <h4 class="font-bold text-white text-base">AI Assistant</h4>
+                        <p class="text-xs text-slate-400 mt-1">Has conversational history (chat memory) aur basic predefined personas.</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-dark-800 border border-dark-700">
+                        <div class="w-8 h-8 rounded-lg bg-purple-600/30 text-purple-400 flex items-center justify-center font-bold font-mono text-sm mb-3">3</div>
+                        <h4 class="font-bold text-white text-base">AI Agent</h4>
+                        <p class="text-xs text-slate-400 mt-1">Autonomous reasoning loop, tool execution (APIs, code runs), aur validation.</p>
+                    </div>
+
+                    <div class="p-5 rounded-xl bg-dark-800 border-2 border-brand-500/50 bg-brand-950/10">
+                        <div class="w-8 h-8 rounded-lg bg-brand-500 text-dark-900 flex items-center justify-center font-bold font-mono text-sm mb-3">4</div>
+                        <h4 class="font-bold text-brand-400 text-base">Production AI System</h4>
+                        <p class="text-xs text-slate-300 mt-1">Multi-agent team, security guardrails, cost limiter, tracing & evaluation pipeline.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Practical Agent Simulation Lab -->
+    <section id="practical-lab" class="py-20 bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+                <div>
+                    <span class="text-xs font-mono font-bold tracking-widest text-accent-cyan uppercase bg-accent-cyan/10 px-3 py-1 rounded-full border border-accent-cyan/20">Interactive Lab</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Aaj Ka Practical Exercise: Multi-Stage AI Agent</h2>
+                    <p class="text-slate-400 text-sm mt-1">Task: User prompts <span class="text-brand-400 font-mono">"Mujhe ek blogging website banani hai."</span> AI sirf jawab nahi dega, 7-stage pipeline execute karega.</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex gap-2">
+                    <button id="runPipelineBtn" onclick="runAgentPipeline()" class="px-5 py-2.5 bg-gradient-to-r from-brand-600 to-accent-cyan hover:from-brand-500 hover:to-accent-cyan/90 text-white font-semibold rounded-xl text-sm flex items-center gap-2 shadow-lg shadow-brand-500/20 active:scale-95 transition-all">
+                        <i data-lucide="play" class="w-4 h-4"></i> Execute 7-Stage Agent Flow
+                    </button>
+                    <button onclick="resetPipeline()" class="px-4 py-2.5 bg-dark-800 border border-dark-700 hover:bg-dark-700 text-slate-300 font-semibold rounded-xl text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pipeline Visual Workflow Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Column: Pipeline Execution Steps (7 Steps) -->
+                <div class="lg:col-span-5 space-y-3">
+                    <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+                        <span>Agent Execution Pipeline</span>
+                        <span id="pipelineStatus" class="text-brand-500 font-bold">Ready</span>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div id="step-1" class="step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5">
+                        <div class="step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0">1</div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-slate-200">Requirements Identification</h4>
+                                <span class="step-badge text-[10px] font-mono text-slate-500 uppercase">Pending</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Prompt se implicit and explicit features extract karna.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div id="step-2" class="step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5">
+                        <div class="step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0">2</div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-slate-200">Missing Requirements Detection</h4>
+                                <span class="step-badge text-[10px] font-mono text-slate-500 uppercase">Pending</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Missing auth, database, SEO & media storage requirements spot karna.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div id="step-3" class="step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5">
+                        <div class="step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0">3</div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-slate-200">System Architecture Design</h4>
+                                <span class="step-badge text-[10px] font-mono text-slate-500 uppercase">Pending</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Frontend + Backend + Database schema aur API flow finalize karna.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div id="step-4" class="step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5">
+                        <div class="step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0">4</div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-slate-200">File Tree Determination</h4>
+                                <span class="step-badge text-[10px] font-mono text-slate-500 uppercase">Pending</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Modular file structure determine karna.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div id="step-5" class="step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5">
+                        <div class="step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0">5</div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-slate-200">Production Code Generation</h4>
+                                <span class="step-badge text-[10px] font-mono text-slate-500 uppercase">Pending</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Node/Firebase + HTML/Tailwind frontend code generate karna.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div id="step-6" class="step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5">
+                        <div class="step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0">6</div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-slate-200">Automated Error & Security Check</h4>
+                                <span class="step-badge text-[10px] font-mono text-slate-500 uppercase">Pending</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Syntax error, missing env variables aur security flaws inspect karna.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div id="step-7" class="step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5">
+                        <div class="step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0">7</div>
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-slate-200">Result Validation & Spec Sign-off</h4>
+                                <span class="step-badge text-[10px] font-mono text-slate-500 uppercase">Pending</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Final output verify kar ke user ko verified system deliver karna.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Agent Console & Realtime Output Display -->
+                <div class="lg:col-span-7">
+                    <div class="bg-dark-800 rounded-2xl border border-dark-700 h-full flex flex-col overflow-hidden shadow-2xl">
+                        <!-- Terminal Topbar -->
+                        <div class="bg-dark-900 px-4 py-3 border-b border-dark-700 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                                <span class="text-xs font-mono text-slate-400 ml-2">agent_runtime_executor.js</span>
+                            </div>
+                            <span id="tokenCounter" class="text-xs font-mono text-slate-400">Tokens: 0 | Latency: 0ms</span>
+                        </div>
+
+                        <!-- Console Stream Output Body -->
+                        <div id="consoleOutput" class="p-6 font-mono text-sm overflow-y-auto flex-1 max-h-[600px] space-y-4 text-slate-300">
+                            <div class="text-slate-500 italic flex items-center gap-2">
+                                <i data-lucide="info" class="w-4 h-4"></i> Click "Execute 7-Stage Agent Flow" above to simulate real autonomous agent reasoning.
+                            </div>
+                        </div>
+
+                        <!-- Interactive Code Snippet Tabs -->
+                        <div class="border-t border-dark-700 bg-dark-900/60 p-4">
+                            <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+                                <span>Generated Artifacts (Live Spec)</span>
+                                <span class="text-brand-500">JSON Schema Validated ✓</span>
+                            </div>
+                            <div class="p-3 bg-dark-900 rounded-lg border border-dark-700 font-mono text-xs text-slate-300 flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="file-code" class="w-4 h-4 text-accent-cyan"></i>
+                                    <span>architecture_manifest.json</span>
+                                </div>
+                                <span class="text-[11px] text-slate-500">Auto-Generated via Structured Output</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Tech Stack Breakdown -->
+    <section class="py-20 bg-dark-800/30 border-t border-dark-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-mono font-bold tracking-widest text-accent-purple uppercase bg-accent-purple/10 px-3 py-1 rounded-full border border-accent-purple/20">Tech Stack Alignment</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">Tailored For Your Existing Stack</h2>
+                <p class="text-slate-400 mt-2">Hum existing web development skills (Node, Python, Cloud) ko directly LLM APIs aur Vector pipelines ke sath connect karte hain.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Stack 1 -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-700">
+                    <div class="w-10 h-10 rounded-xl bg-yellow-500/10 text-yellow-400 flex items-center justify-center mb-4">
+                        <i data-lucide="code-2" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">JavaScript & Python SDKs</h3>
+                    <p class="text-xs text-slate-400 mb-4">Node.js + Python pipelines using official SDKs for OpenAI, Google Gemini, and Anthropic Claude.</p>
+                    <div class="space-y-1.5 font-mono text-xs text-slate-300">
+                        <div class="p-2 bg-dark-900 rounded border border-dark-700/50">npm install @google/genai</div>
+                        <div class="p-2 bg-dark-900 rounded border border-dark-700/50">pip install openai anthropic</div>
+                    </div>
+                </div>
+
+                <!-- Stack 2 -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-700">
+                    <div class="w-10 h-10 rounded-xl bg-orange-500/10 text-orange-400 flex items-center justify-center mb-4">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Firebase & Google Cloud</h3>
+                    <p class="text-xs text-slate-400 mb-4">Firestore vector search extension, Cloud Functions for async LLM execution aur Auth security rules.</p>
+                    <div class="space-y-1.5 font-mono text-xs text-slate-300">
+                        <div class="p-2 bg-dark-900 rounded border border-dark-700/50">Firestore Vector Search</div>
+                        <div class="p-2 bg-dark-900 rounded border border-dark-700/50">Cloud Run Serverless Streaming</div>
+                    </div>
+                </div>
+
+                <!-- Stack 3 -->
+                <div class="p-6 rounded-2xl bg-dark-800 border border-dark-700">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-4">
+                        <i data-lucide="shield" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Production Observability</h3>
+                    <p class="text-xs text-slate-400 mb-4">Token budgeting, latency logging, automated rollbacks, and prompt injection filters.</p>
+                    <div class="space-y-1.5 font-mono text-xs text-slate-300">
+                        <div class="p-2 bg-dark-900 rounded border border-dark-700/50">Langfuse / Helicone Tracing</div>
+                        <div class="p-2 bg-dark-900 rounded border border-dark-700/50">Semantic Cache (Redis)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Lesson Preview Banner -->
+    <section class="py-14 bg-gradient-to-b from-dark-900 to-dark-800 border-t border-dark-700">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-accent-purple/10 text-accent-purple border border-accent-purple/20 mb-4">
+                <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5"></i> Up Next in Lesson 2
+            </span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mb-3">LLM Internal Mechanics & Deep Dive</h3>
+            <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto mb-6">
+                Next lesson mein hum explore karenge: <span class="text-accent-cyan font-mono">Tokens → Embeddings → Transformer Layers → Multi-Head Attention → Next-Token Probability Distribution</span> diagrams aur code implementation ke sath.
+            </p>
+            <div class="inline-flex items-center gap-3 p-3 bg-dark-900 rounded-xl border border-dark-700 text-xs font-mono text-slate-400">
+                <span class="w-2.5 h-2.5 rounded-full bg-brand-500 animate-pulse"></span>
+                Status: Roadmap Active & Ready for Execution
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-dark-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                © Generative AI Zero-to-Production Master Track. Crafted for modern Full-Stack & AI Engineers.
+            </div>
+            <div class="flex items-center gap-4 text-slate-400 font-mono">
+                <span>Theory: 15%</span>
+                <span>•</span>
+                <span>Practical: 85%</span>
+                <span>•</span>
+                <span>Hinglish</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Simulation Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 7 Stages Data & Script Simulation
+        const pipelineStages = [
+            {
+                step: 1,
+                name: "Requirements Identification",
+                icon: "sparkles",
+                color: "brand",
+                log: `[STAGE 1: PLANNER & INTENT EXTRACTOR]
+✔ Raw User Prompt: "Mujhe ek blogging website banani hai."
+✔ Extracted Intent: Create a Full-Stack CMS & Blogging Platform.
+✔ Key Required Features identified:
+  - Post Editor (Markdown / Rich Text)
+  - Post Feed & Categorization
+  - Responsive Public Reader View
+  - Responsive Reader & Author Experience`,
+                tokens: 142,
+                time: 320
+            },
+            {
+                step: 2,
+                name: "Missing Requirements Detection",
+                icon: "alert-circle",
+                color: "amber",
+                log: `[STAGE 2: GAP ANALYSIS & SAFETY VALIDATOR]
+⚠ Detected Unspecified Requirements (Gaps):
+  [!] Authentication: No auth method defined -> Auto-default: Firebase Google Auth.
+  [!] Database: No storage chosen -> Auto-default: Cloud Firestore (NoSQL).
+  [!] Image Uploads: Cloud Storage integration required for post thumbnails.
+  [!] SEO & OpenGraph: Meta tags generator needed for social shareability.
+  [!] Guardrail Check: No harmful intent detected. Proceeding to architecture.`,
+                tokens: 289,
+                time: 410
+            },
+            {
+                step: 3,
+                name: "System Architecture Design",
+                icon: "layers",
+                color: "cyan",
+                log: `[STAGE 3: SYSTEM ARCHITECT]
+📐 Generating Architecture Topology:
+  • Client Layer: Tailwind CSS + Vanilla JS (Zero bloat SPA)
+  • Auth Layer: Firebase Auth (JWT verification)
+  • DB Layer: Firestore Schema:
+      - /users/{userId}
+      - /posts/{postId} [title, slug, content, tags, authorId, createdAt]
+      - /comments/{commentId}
+  • CDN & Storage: Cloud Storage for media assets`,
+                tokens: 430,
+                time: 550
+            },
+            {
+                step: 4,
+                name: "File Tree Determination",
+                icon: "folder-tree",
+                color: "purple",
+                log: `[STAGE 4: WORKSPACE SCAFFOLDER]
+📁 Determining Workspace File Tree:
+├── index.html         # Main feed & blog viewer
+├── admin.html         # Post creator & Markdown editor
+├── styles.css         # Custom Tailwind styles & theme variables
+├── app.js             # Client-side router & Firestore fetcher
+├── auth.js            # Firebase authentication controller
+└── firebase-config.js # Environment credentials & initialization`,
+                tokens: 580,
+                time: 390
+            },
+            {
+                step: 5,
+                name: "Production Code Generation",
+                icon: "code",
+                color: "emerald",
+                log: `[STAGE 5: SYNTHESIS & STRUCTURED OUTPUT]
+⚡ Emitting Production Code (Sample Extract):
+
+\`\`\`javascript
+// auth.js - Firebase Google Authentication Controller
+import { initializeApp } from "firebase/app";
+import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+
+const firebaseConfig = { apiKey: process.env.FIREBASE_API_KEY, projectId: "blog-ai-prod" };
+const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+
+export async function loginAuthor() {
+  const provider = new GoogleAuthProvider();
+  return await signInWithPopup(auth, provider);
+}
+\`\`\``,
+                tokens: 890,
+                time: 720
+            },
+            {
+                step: 6,
+                name: "Automated Error & Security Check",
+                icon: "shield-alert",
+                color: "pink",
+                log: `[STAGE 6: LINTER & SECURITY GUARDRAILS]
+🔍 Performing Automated AST & Security Audit:
+  ✔ Syntax Validation: 0 Errors detected.
+  ✔ Security Rule: API Keys moved to sanitized environment bindings.
+  ✔ XSS Protection: DOMPurify sanitize rule attached to post HTML render.
+  ✔ Rate Limiter: Added client debounce & token bucket check for post creation.`,
+                tokens: 1120,
+                time: 480
+            },
+            {
+                step: 7,
+                name: "Result Validation & Spec Sign-off",
+                icon: "check-circle",
+                color: "brand",
+                log: `[STAGE 7: ORCHESTRATOR SIGN-OFF]
+======================================================
+🎉 AGENT TASK COMPLETED SUCCESSFULLY!
+• Total Plan Executed: 7 / 7 steps
+• Structured Manifest: Validated
+• System Status: Ready for one-click deployment to Firebase Hosting.
+======================================================`,
+                tokens: 1280,
+                time: 350
+            }
+        ];
+
+        let isRunning = false;
+
+        async function runAgentPipeline() {
+            if (isRunning) return;
+            isRunning = true;
+            resetPipelineUI();
+
+            const consoleBox = document.getElementById('consoleOutput');
+            const statusLabel = document.getElementById('pipelineStatus');
+            const tokenCounter = document.getElementById('tokenCounter');
+            consoleBox.innerHTML = '';
+
+            statusLabel.innerText = "Executing...";
+            statusLabel.className = "text-accent-cyan font-bold animate-pulse";
+
+            let cumulativeTokens = 0;
+            let cumulativeTime = 0;
+
+            for (let i = 0; i < pipelineStages.length; i++) {
+                const stage = pipelineStages[i];
+                const card = document.getElementById(`step-${stage.step}`);
+                const badge = card.querySelector('.step-badge');
+                const iconBox = card.querySelector('.step-icon');
+
+                // Active state
+                card.className = "step-card p-4 rounded-xl bg-dark-800 border-2 border-accent-cyan transition-all duration-300 flex items-start gap-3.5 shadow-lg shadow-accent-cyan/10 scale-[1.02]";
+                badge.className = "step-badge text-[10px] font-mono text-accent-cyan font-bold uppercase animate-pulse";
+                badge.innerText = "Processing...";
+                iconBox.className = "step-icon w-8 h-8 rounded-lg bg-accent-cyan/20 text-accent-cyan flex items-center justify-center text-xs font-bold font-mono shrink-0";
+
+                // Print to console terminal
+                const logEntry = document.createElement('div');
+                logEntry.className = "p-3 rounded-lg bg-dark-900 border border-dark-700/80 text-xs font-mono leading-relaxed whitespace-pre-wrap animate-fadeIn";
+                
+                // Color formatting
+                if (stage.step === 2) logEntry.className += " text-amber-300 border-amber-900/40";
+                else if (stage.step === 6) logEntry.className += " text-pink-300 border-pink-900/40";
+                else if (stage.step === 7) logEntry.className += " text-emerald-300 border-emerald-900/40 bg-emerald-950/20";
+                else logEntry.className += " text-slate-300";
+
+                logEntry.innerText = stage.log;
+                consoleBox.appendChild(logEntry);
+                consoleBox.scrollTop = consoleBox.scrollHeight;
+
+                cumulativeTokens = stage.tokens;
+                cumulativeTime += stage.time;
+                tokenCounter.innerText = `Tokens: ~${cumulativeTokens} | Latency: ${cumulativeTime}ms`;
+
+                await new Promise(r => setTimeout(r, 650));
+
+                // Completed state
+                card.className = "step-card p-4 rounded-xl bg-dark-800/80 border border-brand-500/40 transition-all duration-300 flex items-start gap-3.5";
+                badge.className = "step-badge text-[10px] font-mono text-brand-500 font-bold uppercase";
+                badge.innerText = "Completed ✓";
+                iconBox.className = "step-icon w-8 h-8 rounded-lg bg-brand-500/20 text-brand-500 flex items-center justify-center text-xs font-bold font-mono shrink-0";
+            }
+
+            statusLabel.innerText = "Pipeline Completed ✓";
+            statusLabel.className = "text-brand-500 font-bold";
+            isRunning = false;
+        }
+
+        function resetPipelineUI() {
+            for (let i = 1; i <= 7; i++) {
+                const card = document.getElementById(`step-${i}`);
+                if (card) {
+                    const badge = card.querySelector('.step-badge');
+                    const iconBox = card.querySelector('.step-icon');
+                    card.className = "step-card p-4 rounded-xl bg-dark-800 border border-dark-700 transition-all duration-300 flex items-start gap-3.5";
+                    badge.className = "step-badge text-[10px] font-mono text-slate-500 uppercase";
+                    badge.innerText = "Pending";
+                    iconBox.className = "step-icon w-8 h-8 rounded-lg bg-dark-700 text-slate-400 flex items-center justify-center text-xs font-bold font-mono shrink-0";
+                }
+            }
+        }
+
+        function resetPipeline() {
+            if (isRunning) return;
+            resetPipelineUI();
+            const consoleBox = document.getElementById('consoleOutput');
+            const statusLabel = document.getElementById('pipelineStatus');
+            const tokenCounter = document.getElementById('tokenCounter');
+            statusLabel.innerText = "Ready";
+            statusLabel.className = "text-brand-500 font-bold";
+            tokenCounter.innerText = "Tokens: 0 | Latency: 0ms";
+            consoleBox.innerHTML = `
+                <div class="text-slate-500 italic flex items-center gap-2">
+                    <i data-lucide="info" class="w-4 h-4"></i> Simulation reset. Click "Execute 7-Stage Agent Flow" to re-run.
+                </div>
+            `;
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
