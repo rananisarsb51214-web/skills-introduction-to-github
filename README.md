@@ -13,6 +13,20 @@ _Get started using GitHub in less than an hour._
 
 </header>
 
+## Welcome to the Introduction to GitHub repository
+
+This repository is designed to help you learn the basics of GitHub and version control.
+
+**What you'll find here:**
+- Step-by-step guides to getting started with GitHub
+- Examples of GitHub features and best practices
+- Exercises to help you practice your skills
+
+**Getting Started:**
+1. Fork this repository to your own GitHub account
+2. Follow the guides and exercises to learn more about GitHub
+3. Practice your skills and start building your own projects
+
 <!--
   <<< Author notes: Step 1 >>>
   Choose 3-5 steps for your course.
